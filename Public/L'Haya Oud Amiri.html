@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Haya Oud Amiri • Lucerno</title>
+
+  <style>
+    :root{
+     --blue:#081F33;
+      --gold:#D4AF37;      
+     --text:#0f172a;
+      --muted:#64748b;;
+      --line:rgba(15,23,42,.10);
+      --sale:#e11d48;
+      --topbar-h: 44px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{ margin:0; font-family:Arial, sans-serif; color:var(--text); background:#fff; }
+    a{ color:inherit; text-decoration:none; }
+
+    main{ padding:40px 16px; }
+    .container{ max-width:1200px; margin:auto; }
+
+    .topbar{
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 100000 !important;
+      height: var(--topbar-h);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 !important;
+      padding:6px  12px !important;
+      background: linear-gradient(90deg, #e11d1d, #8b1030) !important;
+      color:#fff !important;
+      font-size:.80rem;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+    }
+
+    .nav-strip{
+  position: sticky;
+  top: 0;
+      z-index: 9999;
+      background: linear-gradient(180deg, #081F33, #041220);
+      border-bottom: 1px solid rgba(212,175,55,.20);
+      box-shadow: 0 10px 30px rgba(2,6,23,.15);
+    }
+
+    .nav{
+      max-width:1200px;
+      margin:0 auto;
+      padding:16px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:#fff;
+      min-width:260px;
+    }
+    /* --- Brand (same as home) --- */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:#fff;
+  min-width:300px;
+}
+
+/* circle container */
+.brand-mark{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  border:2px solid #fff;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  flex:0 0 56px;
+}
+
+/* logo image zoom */
+.brand-mark img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transform: scale(2.10);   /* change this if needed */
+  transform-origin:center;
+}
+
+/* script text Lucerno */
+.brand-script{
+  font-family: "Great Vibes", cursive;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255,255,255,.92);
+  line-height: 1;
+  margin-top: 2px;
+  text-shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+
+.brand-sub{
+  font-size:.65rem;
+  color: rgba(255,255,255,.75);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+
+    .menu{ display:flex; gap:26px; }
+    .menu a{
+      color: rgba(255,255,255,.92);
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:10px;
+      transition:.2s ease;
+      border:1px solid transparent;
+    }
+    .menu a:hover{
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(212,175,55,.45);
+    }
+
+    .cart-btn{
+      background:#fff;
+      color:#0b1220;
+      border:1px solid rgba(212,175,55,.25);
+      padding:10px 16px;
+      border-radius:999px;
+      font-weight:800;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      cursor:pointer;
+      transition:.18s ease;
+      white-space:nowrap;
+    }
+
+    .product{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap:48px;
+      align-items:start;
+    }
+    @media (max-width: 950px){
+      .product{ grid-template-columns:1fr; }
+    }
+
+    .gallery{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+    }
+    .main-img{
+      width:100%;
+      height:520px;
+      object-fit:contain;
+      display:block;
+      background:#fff;
+    }
+    .thumbs{
+      display:flex;
+      gap:12px;
+      margin-top:14px;
+    }
+    .thumb{
+      width:70px;
+      height:70px;
+      border:1px solid rgba(15,23,42,.18);
+      border-radius:10px;
+      padding:6px;
+      background:#fff;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+    .thumb.active{ border:2px solid var(--text); }
+
+    .brand-line{
+      font-size:.95rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:rgba(15,23,42,.70);
+      margin-bottom:10px;
+    }
+    h1{ margin:0 0 8px; font-size:2.4rem; font-weight:800; }
+    .type{ color:var(--muted); margin:0 0 18px; }
+
+    .promo{
+      border:1px solid rgba(15,23,42,.25);
+      padding:10px 12px;
+      display:inline-block;
+      font-size:.9rem;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      margin-bottom:16px;
+    }
+
+    .price-row{ margin:10px 0 16px; }
+    .price-now{ font-size:2rem; font-weight:900; color:var(--sale); margin-right:12px; }
+    .price-old{ text-decoration:line-through; color:rgba(15,23,42,.55); font-weight:700; }
+    .save{ display:block; margin-top:6px; color:rgba(15,23,42,.65); font-size:.95rem; }
+
+    .sizes{ display:flex; gap:12px; margin:14px 0 18px; }
+    .size{
+      width:92px;
+      border:2px solid rgba(15,23,42,.25);
+      border-radius:999px;
+      padding:10px 12px;
+      text-align:center;
+      line-height:1.05;
+      background:#fff;
+    }
+    .size.active{ border-color:#0f172a; }
+    .size-top{ font-weight:800; letter-spacing:.04em; }
+    .size-sub{ margin-top:4px; font-size:.85rem; opacity:.75; }
+
+    .desc{ color:rgba(15,23,42,.78); line-height:1.7; margin:10px 0 18px; }
+    .notes{
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(15,23,42,.03);
+      border-radius:12px;
+      padding:12px 14px;
+      margin-bottom:18px;
+    }
+    .notes b{ display:block; margin-bottom:6px; }
+
+    .row{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:16px 0 18px; }
+    .qty{
+      width:90px;
+      padding:12px;
+      border:1px solid rgba(15,23,42,.20);
+      border-radius:12px;
+      font-size:1rem;
+    }
+    .btn{
+      padding:14px 18px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:800;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      font-size:.85rem;
+    }
+    .btn-cart{ background:#fff; border:1px solid rgba(15,23,42,.30); }
+    .btn-buy{ background:#0f172a; color:#fff; }
+
+    .links{ margin-top:10px; }
+    .links a{ color:rgba(15,23,42,.70); text-decoration:underline; }
+
+    /* Reviews (same styling) */
+    .reviews-social{
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:28px;
+      margin:70px auto 60px;
+      padding:0 16px;
+      grid-column: 1 / -1;
+      max-width: 900px;
+    }
+    .reviews{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      padding:26px;
+      width:100%;
+      max-width:900px;
+      margin:0 auto;
+    }
+    .reviews-title{
+      margin:0 0 14px;
+      font-family:"Playfair Display", serif;
+      font-size:2.2rem;
+      font-weight:700;
+      letter-spacing:.02em;
+    }
+    .reviews-bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding-bottom:14px;
+      border-bottom:1px solid rgba(15,23,42,.10);
+      margin-bottom:14px;
+    }
+    .bar-left{ display:flex; align-items:center; gap:10px; }
+    .bar-stars{ font-size:1.3rem; letter-spacing:.18em; }
+    .bar-avg{ font-weight:900; }
+    .bar-right{ color:rgba(15,23,42,.60); font-size:1rem; white-space:nowrap; }
+
+    .write-review-btn{
+      width:100%;
+      margin:12px 0 10px;
+      padding:14px 16px;
+      border-radius:10px;
+      border:1px solid rgba(15,23,42,.25);
+      background:#fff;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      cursor:pointer;
+    }
+
+    .review-form{
+      margin-top:14px;
+      border:1px solid rgba(15,23,42,.10);
+      border-radius:14px;
+      padding:16px;
+      background:rgba(15,23,42,.02);
+    }
+    .review-form.is-hidden{ display:none; }
+
+    .review-form .form-row{ display:flex; flex-direction:column; gap:14px; }
+    .review-form label{ display:block; font-weight:800; font-size:.95rem; width:100%; }
+    .review-form input,
+    .review-form textarea{
+      width:100%;
+      margin-top:8px;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(15,23,42,.18);
+      font:inherit;
+    }
+
+    .star-input{ display:flex; gap:8px; align-items:center; margin-top:8px; }
+    .star-input button{
+      border:none;
+      background:transparent;
+      font-size:2.1rem;
+      cursor:pointer;
+      padding:2px 4px;
+      opacity:.25;
+    }
+    .star-input button.active{ opacity:1; }
+
+    .form-actions{
+      display:flex;
+      gap:12px;
+      justify-content:flex-start;
+      margin-top:14px;
+      flex-wrap:wrap;
+    }
+    .review-submit{
+      padding:14px 18px;
+      border-radius:999px;
+      border:none;
+      background:#0f172a;
+      color:#fff;
+      cursor:pointer;
+      font-weight:900;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:.95rem;
+    }
+    .review-cancel{
+      padding:12px 16px;
+      border-radius:999px;
+      border:1px solid rgba(15,23,42,.25);
+      background:#fff;
+      cursor:pointer;
+      font-weight:900;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .review-list{ margin-top:16px; display:grid; gap:12px; }
+
+    .review-item{
+      border:1px solid rgba(15,23,42,.10);
+      border-radius:14px;
+      padding:12px 14px;
+      background:#fff;
+      position: relative;
+      overflow: visible;
+    }
+    .review-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:6px;
+      padding-right: 46px;
+    }
+    .review-name{ font-weight:900; }
+    .review-date{ color:rgba(15,23,42,.55); font-size:.9rem; }
+    .review-stars{ letter-spacing:.12em; white-space:nowrap; }
+
+    .review-menu{
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 1000000;
+    }
+    .menu-btn{
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: rgba(15,23,42,.55);
+    }
+    .menu-btn:hover{ background: rgba(15,23,42,.08); }
+
+    .menu-dropdown{
+      position: absolute;
+      top: 42px;
+      right: 0;
+      width:170px;
+      background:#fff;
+      border:1px solid rgba(15,23,42,.12);
+      border-radius:12px;
+      box-shadow:0 18px 45px rgba(2,6,23,.18);
+      padding:6px;
+      display:none;
+      z-index:1000001;
+    }
+    .menu-dropdown.open{ display:block; }
+    .menu-item{
+      width:100%;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:10px;
+      border:none;
+      background:transparent;
+      cursor:pointer;
+      font-weight:700;
+      font-size:.9rem;
+      color:#0f172a;
+    }
+    .menu-item:hover{ background:rgba(15,23,42,.06); }
+    .menu-item.delete{ color:#e11d48; }
+    .menu-item.delete:hover{ background:rgba(225,29,72,.10); }
+    .menu-ico{ width:18px; display:inline-grid; place-items:center; opacity:.9; }
+
+    /* Cart */
+    .cart-overlay{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.35);
+      opacity:0; pointer-events:none;
+      transition:.25s;
+      z-index:99998 !important;
+    }
+    .cart-drawer{
+      position:fixed; top:0; right:-420px;
+      width:390px; max-width:92vw;
+      height:100vh;
+      background:#fff;
+      border-left:1px solid rgba(15,23,42,.12);
+      box-shadow:-20px 0 60px rgba(0,0,0,.12);
+      transition:.28s;
+      z-index:99999 !important;
+      display:flex;
+      flex-direction:column;
+    }
+    .cart-drawer.open{ right:0; }
+    .cart-overlay.open{ opacity:1; pointer-events:auto; }
+    .cart-head{
+      padding:18px 18px;
+      border-bottom:1px solid rgba(15,23,42,.10);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .cart-head h3{ margin:0; letter-spacing:.08em; text-transform:uppercase; font-size:.95rem; }
+    .cart-close{ border:none; background:transparent; font-size:1.2rem; cursor:pointer; }
+
+    .cart-items{ padding:16px 18px; overflow:auto; flex:1; }
+    .cart-item{
+      display:grid;
+      grid-template-columns:70px 1fr auto;
+      gap:12px;
+      align-items:center;
+      padding:12px 0;
+      border-bottom:1px solid rgba(15,23,42,.08);
+    }
+    .cart-item img{
+      width:70px; height:70px;
+      border:1px solid rgba(15,23,42,.10);
+      border-radius:12px;
+      object-fit:cover;
+    }
+    .cart-item strong{ display:block; margin-bottom:4px; }
+    .cart-item small{ color:rgba(15,23,42,.65); }
+    .qty-controls{ display:flex; align-items:center; gap:10px; margin-top:8px; }
+    .qty-controls button{
+      width:28px; height:28px;
+      border-radius:999px;
+      border:1px solid rgba(15,23,42,.18);
+      background:#fff;
+      cursor:pointer;
+    }
+    .remove-btn{
+      border:none; background:transparent;
+      color:rgba(15,23,42,.55);
+      cursor:pointer;
+      text-decoration:underline;
+      font-size:.85rem;
+    }
+    .cart-foot{
+      padding:16px 18px;
+      border-top:1px solid rgba(15,23,42,.10);
+      background:rgba(15,23,42,.02);
+    }
+    .cart-total-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .cart-checkout{
+      width:100%;
+      padding:14px 16px;
+      border:none;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:900;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      background:#0f172a;
+      color:#fff;
+    }
+
+    .topbar { z-index: 1000 !important; }
+    .nav-strip { z-index: 999 !important; }
+  </style>
+</head>
+
+<body>
+
+
+<div class="nav-strip">
+  <nav class="nav">
+   <a class="brand" href="8y1index.html" aria-label="Lucernohome">
+  <span class="brand-mark">
+    <img src="images/whitelogo.png" alt="LucernoLogo">
+  </span>
+
+  <div>
+    <div class="brand-script">Lucerno</div>
+    <div class="brand-sub">PERFUMES • COLOGNES</div>
+  </div>
+</a>
+
+
+    <div class="menu">
+      <a href="8y1index.html#shop">Shop</a>
+      <a href="./collections.html">Collections</a>
+      <a href="8y1index.html#discover">Discover</a>
+      <a href="8y1index.html#ingredients">Ingredients</a>
+      <a href="8y1index.html#contact">Contact</a>
+    </div>
+
+    <button class="cart-btn" type="button" onclick="toggleCart()">
+      CART (<span id="cartCount">0</span>)
+    </button>
+  </nav>
+</div>
+
+<main>
+  <div class="container product" id="productPage" data-product-id="lhaya-oud-amiri">
+
+    <div class="gallery">
+      <img id="mainImage" class="main-img" src="images/Second L'Haya Oud Amiri.jpg" alt="L'Haya Oud Amiri">
+
+      <div class="thumbs">
+        <button class="thumb active" type="button" onclick="setImage(`images/Second L'Haya Oud Amiri.jpg`, this)">
+          <img src="images/Second L'Haya Oud Amiri.jpg" alt="L'Haya Oud Amiri photo 1">
+        </button>
+
+        <button class="thumb" type="button" onclick="setImage(`images/Second L'Haya Oud Amiri 2.jpg`, this)">
+          <img src="images/Second L'Haya Oud Amiri 2.jpg" alt="L'Haya Oud Amiri photo 2">
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="brand-line">Lucerno</div>
+      <h1>L'Haya Oud Amiri</h1>
+      <p class="type">Eau de Parfum</p>
+
+      <div class="promo">SAVE UP TO 5% OFF AT CHECKOUT*</div>
+
+      <div class="price-row" id="priceBox">
+        <span class="price-now" id="priceNow">$47.99</span>
+        <span class="price-old" id="priceOld">$50</span>
+        <span class="save" id="saveText">Save $2.01</span>
+      </div>
+
+      <div class="sizes">
+        <div class="size active">
+          <div class="size-top">100ML</div>
+          <div class="size-sub">$47.99</div>
+        </div>
+      </div>
+
+      <p class="desc">
+        Deep, rich oud with a smooth, classy finish—built for nights out, cold weather, and that “luxury aura” vibe.
+      </p>
+
+      <div class="notes">
+        <b>Notes</b>
+        Oud • Warm • Intense
+      </div>
+
+      <div class="row">
+        <label for="qty"><b>Qty</b></label>
+        <input id="qty" class="qty" type="number" value="1" min="1">
+      </div>
+
+      <div class="row">
+        <button class="btn btn-cart" type="button" onclick="
+          addToCart({
+            id: 'lhaya-oud-amiri-100ml',
+            name: `L'Haya Oud Amiri`,
+            price: 47.99,
+            qty: Number(document.getElementById('qty').value || 1),
+            img: `images/Second L'Haya Oud Amiri.jpg`,
+            size: '100ML'
+          })
+        ">Add to Bag</button>
+
+        <button class="btn btn-buy" type="button" onclick="
+          buyNow({
+            id: 'lhaya-oud-amiri-100ml',
+            name: `L'Haya Oud Amiri`,
+            price: 47.99,
+            qty: Number(document.getElementById('qty').value || 1),
+            img: `images/Second L'Haya Oud Amiri.jpg`,
+            size: '100ML'
+          })
+        ">Buy Now</button>
+      </div>
+
+      <div class="links">
+        <a href="8y1index.html#shop">← Continue shopping</a>
+      </div>
+    </div>
+
+    <section class="reviews-social">
+      <small class="social-note">Follow us to discover our latest promotions and scents.</small>
+
+      <div class="reviews" id="reviews">
+        <h2 class="reviews-title">Customer Reviews</h2>
+
+        <div class="reviews-bar">
+          <div class="bar-left">
+            <span class="bar-stars" id="avgStars">☆☆☆☆☆</span>
+            <span class="bar-avg" id="avgRating">0.0</span>
+            <span class="bar-count">(<span id="reviewCount">0</span>)</span>
+          </div>
+          <div class="bar-right" id="reviewsText">Be the first to write a review</div>
+        </div>
+
+        <button class="write-review-btn" type="button" id="toggleReview">Write a review</button>
+
+        <form class="review-form is-hidden" id="reviewForm">
+          <div class="form-row">
+            <label>
+              Name
+              <input id="reviewName" type="text" placeholder="Your name" required />
+            </label>
+
+            <label>
+              Rating
+              <div class="star-input" id="starInput">
+                <button type="button" data-v="1">★</button>
+                <button type="button" data-v="2">★</button>
+                <button type="button" data-v="3">★</button>
+                <button type="button" data-v="4">★</button>
+                <button type="button" data-v="5">★</button>
+              </div>
+              <input type="hidden" id="reviewRating" value="0">
+            </label>
+
+            <label class="full">
+              Review
+              <textarea id="reviewText" rows="4" placeholder="Write your review..." required></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="review-submit" type="submit">Post Review</button>
+              <button class="review-cancel" type="button" id="cancelReview">Cancel</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div id="cartOverlay" class="cart-overlay" onclick="toggleCart(false)"></div>
+
+<aside id="cartDrawer" class="cart-drawer" aria-label="Shopping bag">
+  <div class="cart-head">
+    <h3>Shopping Bag</h3>
+    <button class="cart-close" onclick="toggleCart(false)">✕</button>
+  </div>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div class="cart-foot">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <strong>$<span id="cartTotal">0</span></strong>
+    </div>
+    <button class="cart-checkout" onclick="goCheckout()">Checkout</button>
+  </div>
+</aside>
+
+
+<script>
+
+  // ===== IMAGE SWITCH (ADD THIS) =====
+  function setImage(src, btn){
+    const main = document.getElementById("mainImage");
+    if(main) main.src = src;
+
+    document.querySelectorAll(".thumb").forEach(b => b.classList.remove("active"));
+    if(btn) btn.classList.add("active");
+  }
+
+
+  // ===== CART (localStorage) =====
+  const CART_KEY = "richsmell_cart";
+
+  function getCart(){
+    try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); }
+    catch(e){ return []; }
+  }
+  function saveCart(cart){
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  }
+
+  window.toggleCart = function(force){
+    const drawer = document.getElementById("cartDrawer");
+    const overlay = document.getElementById("cartOverlay");
+    if(!drawer || !overlay) return;
+
+    const isOpen = drawer.classList.contains("open");
+    const next = (typeof force === "boolean") ? force : !isOpen;
+    drawer.classList.toggle("open", next);
+    overlay.classList.toggle("open", next);
+  }
+
+  window.addToCart = function(item){
+    const cart = getCart();
+    const found = cart.find(x => x.id === item.id);
+    if(found){
+      found.qty += item.qty || 1;
+    } else {
+      cart.push({ ...item, qty: item.qty || 1 });
+    }
+    saveCart(cart);
+    updateCartUI();
+    toggleCart(true);
+  }
+
+  window.buyNow = function(item){
+    // Buy Now = replace cart with this single item, then go checkout
+    const only = [{ ...item, qty: item.qty || 1 }];
+    saveCart(only);
+    updateCartUI();
+    window.location.href = "checkout.html";
+  }
+
+  window.changeQty = function(id, delta){
+    const cart = getCart();
+    const it = cart.find(x => x.id === id);
+    if(!it) return;
+    it.qty += delta;
+    if(it.qty <= 0){
+      const idx = cart.findIndex(x => x.id === id);
+      cart.splice(idx, 1);
+    }
+    saveCart(cart);
+    updateCartUI();
+  }
+
+  window.removeItem = function(id){
+    const cart = getCart().filter(x => x.id !== id);
+    saveCart(cart);
+    updateCartUI();
+  }
+
+  function updateCartUI(){
+    const cart = getCart();
+    const itemsEl = document.getElementById("cartItems");
+    const totalEl = document.getElementById("cartTotal");
+    const countEl = document.getElementById("cartCount");
+
+    if(countEl) countEl.textContent = cart.reduce((a,x)=>a+(x.qty||0),0);
+    if(!itemsEl || !totalEl) return;
+
+    let total = 0;
+    itemsEl.innerHTML = "";
+
+    cart.forEach(item => {
+      total += (Number(item.price)||0) * (Number(item.qty)||0);
+
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML = `
+        <img src="${item.img || "images/negro.jpg"}" alt="">
+        <div>
+          <strong>${item.name || "Item"}</strong>
+          <small>$${Number(item.price||0).toFixed(2)} • ${item.size || ""}</small>
+
+          <div class="qty-controls">
+            <button onclick="changeQty('${item.id}', -1)">−</button>
+            <span><b>${item.qty}</b></span>
+            <button onclick="changeQty('${item.id}', 1)">+</button>
+            <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+          </div>
+        </div>
+        <div><b>$${(Number(item.price||0) * Number(item.qty||0)).toFixed(2)}</b></div>
+      `;
+      itemsEl.appendChild(div);
+    });
+
+    totalEl.textContent = total.toFixed(2);
+  }
+
+  window.goCheckout = function(){
+    const cart = getCart();
+    if(!cart.length){
+      alert("Your cart is empty.");
+      return;
+    }
+    window.location.href = "checkout.html";
+  }
+
+  // run once on load
+  window.addEventListener("load", updateCartUI);
+</script>
+
+
+<script type="module" src="js-reviews.js"></script>
+</body>
+</html>

@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Armaf Club De Nuit • Rich Smell</title>
+
+  <style>
+    :root{
+     --blue:#081F33;
+      --gold:#D4AF37;      
+     --text:#0f172a;
+      --muted:#64748b;;
+      --line:rgba(15,23,42,.10);
+      --sale:#e11d48;
+  --topbar-h: 44px;
+    }
+
+
+/* reset */
+*{box-sizing:border-box;margin:0;padding:0}
+
+
+    body{ margin:0; font-family:Arial, sans-serif; color:var(--text); background:#fff; }
+    a{ color:inherit; text-decoration:none; }
+
+    /* TOP BAR CENTER LOGO */
+   
+    .logo-center{
+  flex:1;
+  text-align:center;
+  font-family: "Bodoni Moda", serif;
+  font-size:1.8rem;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  font-weight:500;
+    }
+    .backlink{
+      text-decoration:underline;
+      opacity:.95;
+      white-space:nowrap;
+    }
+    .spacer{ width:140px; } /* balances the right backlink */
+
+    main{ padding:40px 16px; }
+    .container{ max-width:1200px; margin:auto; }
+
+.header{
+  position: sticky;
+  top: var(--topbar-h);     /* <-- ALWAYS matches the red bar */
+  z-index: 9999;
+
+  margin: 0;
+  padding: 18px 22px;
+
+  background: linear-gradient(180deg, #081F33, #041220);
+  border-top: 0;
+  box-shadow: 0 10px 30px rgba(2,6,23,.15);
+}
+.topbar{ margin:0; }
+
+
+/* ===== NAV STRIP (same as homepage) ===== */
+.nav-strip{
+  position: sticky;
+  top: 44px;
+  z-index: 9999;
+background: linear-gradient(
+  180deg,
+  #081F33 0%,
+  #041220 100%
+);
+
+}
+
+.nav{
+  max-width:1200px;
+  margin:0 auto;
+  padding:16px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+/* Brand */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:#fff;
+  min-width:260px;
+}
+
+.brand-logo{
+  width:36px;height:36px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--gold);
+  font-weight:700;
+  background: rgba(255,255,255,.06);
+}
+
+.brand-name{
+  font-family: "Bodoni Moda", serif !important;
+  font-weight: 500;
+  letter-spacing:  0.18em;
+  text-transform: uppercase;
+}
+
+.brand-sub{
+  font-size:.65rem;
+  color: rgba(255,255,255,.75);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+/* Menu */
+.menu{
+  display:flex;
+  gap:26px;
+}
+.menu a{
+  color: rgba(255,255,255,.92);
+  text-decoration:none;
+  padding:8px 10px;
+  border-radius:10px;
+  transition:.2s ease;
+  border:1px solid transparent;
+}
+.menu a:hover{
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(212,175,55,.45);
+}
+
+
+
+/* ONLY the brand text uses Bodoni */
+.brand-title{
+  font-family: "Bodoni Moda", serif;
+  font-weight: 500;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+}
+
+/* optional: subtext also Bodoni (if you want) */
+.brand-sub{
+  font-family: "Bodoni Moda", serif;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+
+/* ===== TOP BAR (sticky) ===== */
+.topbar{
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100000 !important;
+
+  height: var(--topbar-h);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  margin:0 !important;
+  padding:6px  12px !important;
+
+  background: linear-gradient(90deg, #e11d1d, #8b1030) !important;
+  color:#fff !important;
+
+  font-size:.80rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+
+}
+
+/* ===== NAV STRIP (sticky under topbar) ===== */
+.nav-strip{
+  position: sticky;
+  top: px;
+  z-index: 9999;
+  background: linear-gradient(180deg, #081F33, #041220);
+  border-bottom: 1px solid rgba(212,175,55,.20);
+  box-shadow: 0 10px 30px rgba(2,6,23,.15);
+}
+
+.nav{
+  max-width:1200px;
+  margin:0 auto;
+  padding:16px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:#fff;
+  min-width:260px;
+}
+
+.brand-logo{
+  width:36px;height:36px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--gold);
+  font-weight:700;
+  background: rgba(255,255,255,.06);
+}
+
+.brand-name{
+  letter-spacing:.35em;
+  font-weight:500;
+  font-size:1rem;
+  color:#fff;
+}
+
+.brand-sub{
+  font-size:.65rem;
+  color: rgba(255,255,255,.75);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.menu{
+  display:flex;
+  gap:26px;
+}
+
+.menu a{
+  color: rgba(255,255,255,.92);
+  text-decoration:none;
+  padding:8px 10px;
+  border-radius:10px;
+  transition:.2s ease;
+  border:1px solid transparent;
+}
+
+.menu a:hover{
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(212,175,55,.45);
+}
+
+.cart-btn{
+  background:#fff;
+  color:#0b1220;
+  border:1px solid rgba(212,175,55,.25);
+  padding:10px 16px;
+  border-radius:999px;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.18s ease;
+  white-space:nowrap;
+}
+    /* LAYOUT LIKE THE SCREENSHOT */
+    .product{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap:48px;
+      align-items:start;
+    }
+    @media (max-width: 950px){
+      .product{ grid-template-columns:1fr; }
+      .spacer{ display:none; }
+    }
+
+    /* LEFT: IMAGE GALLERY */
+    .gallery{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+    }
+    .main-img{
+      width:100%;
+      height:520px;
+      object-fit:contain;
+      display:block;
+      background:#fff;
+    }
+    .thumbs{
+      display:flex;
+      gap:12px;
+      margin-top:14px;
+    }
+    .thumb{
+      width:70px;
+      height:70px;
+      border:1px solid rgba(15,23,42,.18);
+      border-radius:10px;
+      padding:6px;
+      background:#fff;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+    .thumb.active{
+      border:2px solid var(--text);
+    }
+
+    /* RIGHT: INFO */
+    .brand-line{
+      font-size:.95rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:rgba(15,23,42,.70);
+      margin-bottom:10px;
+    }
+    h1{
+      margin:0 0 8px;
+      font-size:2.4rem;
+      font-weight:800;
+    }
+    .type{
+      color:var(--muted);
+      margin:0 0 18px;
+    }
+
+    .promo{
+      border:1px solid rgba(15,23,42,.25);
+      padding:10px 12px;
+      display:inline-block;
+      font-size:.9rem;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      margin-bottom:16px;
+    }
+
+    /* PRICE + DISCOUNT */
+    .price-row{ margin:10px 0 16px; }
+    .price-now{
+      font-size:2rem;
+      font-weight:900;
+      color:var(--sale);
+      margin-right:12px;
+    }
+    .price-old{
+      text-decoration:line-through;
+      color:rgba(15,23,42,.55);
+      font-weight:700;
+    }
+    .save{
+      display:block;
+      margin-top:6px;
+      color:rgba(15,23,42,.65);
+      font-size:.95rem;
+    }
+    .no-discount .price-now{ color:var(--text); }
+    .no-discount .price-old,
+    .no-discount .save{ display:none; }
+
+    /* SIZE OPTIONS */
+    .sizes{
+      display:flex;
+      gap:12px;
+      margin:16px 0 18px;
+    }
+   .sizes{
+  display:flex;
+  gap:12px;
+  margin:14px 0 18px;
+}
+
+.size{
+  width:92px;
+  border:2px solid rgba(15,23,42,.25);
+  border-radius:999px;
+  padding:10px 12px;
+  text-align:center;
+  line-height:1.05;
+  background:#fff;
+}
+
+.size.active{
+  border-color:#0f172a;
+}
+
+.size-top{
+  font-weight:800;
+  letter-spacing:.04em;
+}
+
+.size-sub{
+  margin-top:4px;
+  font-size:.85rem;
+  opacity:.75;
+}
+
+    .desc{
+      color:rgba(15,23,42,.78);
+      line-height:1.7;
+      margin:10px 0 18px;
+    }
+
+    .notes{
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(15,23,42,.03);
+      border-radius:12px;
+      padding:12px 14px;
+      margin-bottom:18px;
+    }
+    .notes b{ display:block; margin-bottom:6px; }
+
+    /* QTY + BUTTON */
+    .row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin:16px 0 18px;
+    }
+    .qty{
+      width:90px;
+      padding:12px;
+      border:1px solid rgba(15,23,42,.20);
+      border-radius:12px;
+      font-size:1rem;
+    }
+    .btn{
+      padding:14px 18px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:800;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      font-size:.85rem;
+    }
+    .btn-cart{
+      background:#fff;
+      border:1px solid rgba(15,23,42,.30);
+    }
+    .btn-buy{
+      background:#0f172a;
+      color:#fff;
+    }
+
+    .links{
+      margin-top:10px;
+    }
+    .links a{
+      color:rgba(15,23,42,.70);
+      text-decoration:underline;
+    }
+
+/* ===== Reviews + Social ===== */
+
+/* STACK */
+/* FULL STORE WIDTH */
+.reviews-social{
+  display:grid;
+  grid-template-columns: 1fr;   /* stacked */
+  gap:28px;
+}
+  max-width:1200px;             
+  margin:80px auto 60px auto;   
+  padding:0 16px;
+  }
+.reviews,
+.social-box{
+  margin-left:auto;
+  margin-right:auto;
+  width:100%;
+  max-width:900px;   /* elegant readable width */
+}
+
+
+@media (max-width: 950px){
+  .reviews-social{ grid-template-columns:1fr; }
+}
+
+/* =====  Reviews ==== */
+.reviews{
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#fff;
+  padding:26px;
+}
+
+.reviews-title{
+  margin:0 0 14px;
+  font-family:"Playfair Display", serif;
+  font-size:2.2rem;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+
+.reviews-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(15,23,42,.10);
+  margin-bottom:14px;
+}
+
+.bar-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.bar-stars{
+  font-size:1.3rem;
+  letter-spacing:.18em;
+}
+
+.bar-avg{
+  font-weight:900;
+}
+
+.bar-right{
+  color:rgba(15,23,42,.60);
+  font-size:1rem;
+  white-space:nowrap;
+}
+
+.write-review-btn{
+  width:100%;
+  margin:12px 0 10px;
+  padding:14px 16px;
+  border-radius:10px;
+  border:1px solid rgba(15,23,42,.25);
+  background:#fff;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+
+.write-review-btn:hover{
+  transform:translateY(-1px);
+}
+
+.review-form{
+  margin-top:14px;
+  border:1px solid rgba(15,23,42,.10);
+  border-radius:14px;
+  padding:16px;
+  background:rgba(15,23,42,.02);
+}
+
+.review-form.is-hidden{ display:none; }
+
+.form-row{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:14px;
+}
+
+@media (max-width:650px){
+  .reviews-title{ font-size:2rem; }
+  .reviews-bar{ flex-direction:column; align-items:flex-start; }
+  .bar-right{ white-space:normal; }
+  .form-row{ grid-template-columns:1fr; }
+}
+
+.review-form label{
+  display:block;
+  font-weight:800;
+  font-size:.95rem;
+}
+
+.review-form input,
+.review-form textarea{
+  width:100%;
+  margin-top:8px;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid rgba(15,23,42,.18);
+  font:inherit;
+}
+
+.star-input{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+}
+
+.star-input button{
+  border:none;
+  background:transparent;
+  font-size:2rem;
+  cursor:pointer;
+  padding:2px 4px;
+  opacity:.25;
+}
+
+.star-input button.active{ opacity:1; }
+
+.form-actions{
+  display:flex;
+  gap:10px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+
+.review-submit{
+  padding:12px 16px;
+  border-radius:999px;
+  border:none;
+  background:#0f172a;
+  color:#fff;
+  cursor:pointer;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.review-cancel{
+  padding:12px 16px;
+  border-radius:999px;
+  border:1px solid rgba(15,23,42,.25);
+  background:#fff;
+  cursor:pointer;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.review-list{
+  margin-top:16px;
+  display:grid;
+  gap:12px;
+}
+
+.review-item{
+  border:1px solid rgba(15,23,42,.10);
+  border-radius:14px;
+  padding:12px 14px;
+  background:#fff;
+}
+
+.review-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:6px;
+}
+
+.review-name{
+  font-weight:900;
+}
+
+.review-date{
+  color:rgba(15,23,42,.55);
+  font-size:.9rem;
+}
+
+.review-stars{
+  letter-spacing:.18em;
+  white-space:nowrap;
+}
+
+.social-box{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  background:#fff;
+}
+
+.social-box h3{
+  margin:0 0 6px;
+  font-size:1.2rem;
+}
+
+.social-box p{
+  margin:0 0 14px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.social-links{
+  display:grid;
+  gap:10px;
+}
+
+.social-btn{
+  display:block;
+  text-align:center;
+  padding:12px 14px;
+  border-radius:999px;
+  border:1px solid rgba(15,23,42,.18);
+  background:#fff;
+  font-weight:900;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+.social-btn:hover{
+  transform:translateY(-1px);
+}
+
+.social-note{
+  display:block;
+  margin-top:12px;
+  color:rgba(15,23,42,.55);
+}
+
+
+/* BIGGER look */
+.reviews h2{ font-size:2rem; }
+.social-box h3{ font-size:1.5rem; }
+
+.reviews-meta .avg{
+  font-size:1.5rem;
+}
+
+.avg-stars{
+  font-size:1.35rem;   /* bigger stars on top */
+}
+
+.review-form{
+  padding:18px;
+}
+
+.review-form input,
+.review-form textarea{
+  padding:14px;
+  font-size:1.05rem;
+}
+
+.star-input button{
+  font-size:2.1rem;    /* ✅ bigger clickable stars */
+}
+
+.review-submit{
+  padding:14px 18px;
+  font-size:.95rem;
+}
+
+.social-btn{
+  padding:14px 16px;
+  font-size:.95rem;
+
+
+}
+/* FORCE center on the page */
+.reviews-social{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:28px;
+  margin:70px auto 60px;
+  padding:0 16px;
+}
+
+/* cards centered + same width */
+.reviews,
+.social-box{
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+}
+
+/* Make the reviews section span across the full product grid */
+.reviews-social{
+  grid-column: 1 / -1;   /* ✅ spans both columns */
+  width: 100%;
+  max-width: 900px;
+  margin: 70px auto 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 0 16px;
+}
+
+
+/* ===== CART DRAWER ===== */
+.cart-overlay{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.35);
+  opacity:0; pointer-events:none;
+  transition:.25s;
+  z-index:999;
+}
+.cart-drawer{
+  position:fixed; top:0; right:-420px;
+  width:390px; max-width:92vw;
+  height:100vh;
+  background:#fff;
+  border-left:1px solid rgba(15,23,42,.12);
+  box-shadow:-20px 0 60px rgba(0,0,0,.12);
+  transition:.28s;
+  z-index:1000;
+  display:flex;
+  flex-direction:column;
+}
+.cart-drawer.open{ right:0; }
+.cart-overlay.open{ opacity:1; pointer-events:auto; }
+
+.cart-head{
+  padding:18px 18px;
+  border-bottom:1px solid rgba(15,23,42,.10);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.cart-head h3{
+  margin:0;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-size:.95rem;
+}
+.cart-close{
+  border:none; background:transparent;
+  font-size:1.2rem; cursor:pointer;
+}
+
+.cart-items{ padding:16px 18px; overflow:auto; flex:1; }
+
+.cart-item{
+  display:grid;
+  grid-template-columns:70px 1fr auto;
+  gap:12px;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid rgba(15,23,42,.08);
+}
+.cart-item img{
+  width:70px; height:70px;
+  border:1px solid rgba(15,23,42,.10);
+  border-radius:12px;
+  object-fit:cover;
+}
+.cart-item strong{ display:block; margin-bottom:4px; }
+.cart-item small{ color:rgba(15,23,42,.65); }
+
+.qty-controls{
+  display:flex; align-items:center; gap:10px;
+  margin-top:8px;
+}
+.qty-controls button{
+  width:28px; height:28px;
+  border-radius:999px;
+  border:1px solid rgba(15,23,42,.18);
+  background:#fff;
+  cursor:pointer;
+}
+.remove-btn{
+  border:none; background:transparent;
+  color:rgba(15,23,42,.55);
+  cursor:pointer;
+  text-decoration:underline;
+  font-size:.85rem;
+}
+
+.cart-foot{
+  padding:16px 18px;
+  border-top:1px solid rgba(15,23,42,.10);
+  background:rgba(15,23,42,.02);
+}
+.cart-total-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+.cart-checkout{
+  width:100%;
+  padding:14px 16px;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:900;
+  letter-spacing:.10em;
+  text-transform:uppercase;
+  background:#0f172a;
+  color:#fff;
+}
+
+/* --- Make cart overlay + drawer sit above sticky header --- */
+
+/* Your sticky header */
+.topbar { z-index: 1000 !important; }
+.nav-strip { z-index: 999 !important; }
+
+/* Cart overlay + drawer MUST be higher */
+.cart-overlay{
+  z-index: 99998 !important;
+}
+
+.cart-drawer{
+  z-index: 99999 !important;
+}
+/* FORCE Bodoni ONLY for the brand title */
+.brand .brand-title{
+  font-family: "Bodoni Moda", serif !important;
+  font-weight: 500 !important;
+  letter-spacing: .35em !important;
+  text-transform: uppercase !important;
+}
+
+/* optional: keep subtext Bodoni too */
+.brand .brand-sub{
+  font-family: "Bodoni Moda", serif !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- TOP SHIPPING BAR (optional) -->
+<div class="topbar">
+  
+</div>
+
+
+<div class="nav-strip">
+  <nav class="nav">
+
+    <a class="brand" href="8y1index.html">
+      <div class="brand-logo">RS</div>
+
+     <div class="brand-text">
+        <div class="brand-name">RICH SMELL</div>
+        <div class="brand-sub">PERFUMES • COLOGNES</div>
+      </div>
+
+
+    </a>
+
+    <!-- (optional) menu links like home -->
+    <div class="menu">
+      <a href="8y1index.html#shop">Shop</a>
+<a href="./collections.html">Collections</a>
+      <a href="8y1index.html#discover">Discover</a>
+      <a href="8y1index.html#ingredients">Ingredients</a>
+      <a href="8y1index.html#contact">Contact</a>
+    </div>
+
+    <button class="cart-btn" type="button" onclick="toggleCart()">
+      CART (<span id="cartCount">0</span>)
+    </button>
+
+  </nav>
+</div>
+
+
+
+
+  <main>
+    <div class="container product" id="productPage">
+
+      <!-- LEFT: 2 pictures -->
+      <div class="gallery">
+        <!-- MAIN IMAGE -->
+        <img id="mainImage" class="main-img" src="negro.jpg" alt="Product image">
+
+        <!-- THUMBNAILS (2) -->
+       <div class="thumbs">
+  <button class="thumb active" type="button" onclick="setImage('negro.jpg', this)">
+    <img src="negro.jpg" alt="thumb 1">
+  </button>
+
+  <button class="thumb" type="button" onclick="setImage('negro2.jpg', this)">
+    <img src="negro2.jpg" alt="thumb 2">
+  </button>
+</div>
+
+      </div>
+
+      <!-- RIGHT: Details -->
+      <div>
+        <div class="brand-line">Rich Smell</div>
+        <h1>Armaf Club De Nuit</h1>
+        <p class="type">Eau de Parfum Spray</p>
+
+        <!-- OPTIONAL PROMO BOX (delete this line if you don't want it) -->
+        <div class="promo">SAVE UP TO 5% OFF AT CHECKOUT*</div>
+
+        <!-- PRICE AREA
+             To TURN OFF discount: add class "no-discount" on this div OR set old price same as new price
+        -->
+        <div class="price-row" id="priceBox">
+          <span class="price-now" id="priceNow">$45</span>
+          <span class="price-old" id="priceOld">$50</span>
+          <span class="save" id="saveText">Save $2.01</span>
+        </div>
+
+
+        <!-- SIZES (not sure) -->
+        <div class="sizes">
+         <div class="size active">
+     <div class="size-top">100ML</div>
+        <div class="size-sub">$10</div>
+       </div>
+         </div>
+
+
+        <p class="desc">
+          A bold, clean signature scent with fresh citrus up top and a smooth, woody base.
+          Built for daily wear, long-lasting, and confident.
+        </p>
+
+        <div class="notes">
+          <b>Notes</b>
+          Citrus • Woods • Musk
+        </div>
+
+        <div class="row">
+          <label for="qty"><b>Qty</b></label>
+          <input id="qty" class="qty" type="number" value="1" min="1">
+        </div>
+
+            <div class="row">
+            <button class="btn btn-cart" type="button" onclick="
+        addToCart({
+    id: 'armaf-club-de-nuit-100ml',
+    name: 'Armaf Club De Nuit',
+    price: 10,
+    qty: Number(document.getElementById('qty').value || 1),
+    img: 'negro.jpg',
+    size: '100ML'
+  })
+">
+  Add to Bag
+</button>
+
+
+  <button class="btn btn-buy" type="button" onclick="
+  buyNow({
+    id: 'armaf-club-de-nuit-100ml',
+    name: 'Armaf Club De Nuit',
+    price: 10,
+    qty: Number(document.getElementById('qty').value || 1),
+    img: 'negro.jpg',
+    size: '100ML'
+  })
+">
+  Buy Now
+</button>
+
+</div>
+
+
+
+        <div class="links">
+          <a href="8y1index.html#shop">← Continue shopping</a>
+        </div>
+           </div>
+
+
+          <!--  REVIEWS + SOCIAL  -->
+<section class="reviews-social">
+  <small class="social-note">Follow us to discover our latest promotions and scents.</small>
+
+  <div class="reviews" id="reviews">
+  <h2 class="reviews-title">Customer Reviews</h2>
+
+  <div class="reviews-bar">
+    <div class="bar-left">
+      <span class="bar-stars" id="avgStars">☆☆☆☆☆</span>
+      <span class="bar-avg" id="avgRating">0.0</span>
+      <span class="bar-count">(<span id="reviewCount">0</span>)</span>
+    </div>
+
+    <div class="bar-right" id="reviewsText">Be the first to write a review</div>
+  </div>
+
+  <button class="write-review-btn" type="button" id="toggleReview">
+    Write a review
+  </button>
+
+  <!-- Hidden form opens when button clicked -->
+  <form class="review-form is-hidden" id="reviewForm">
+    <div class="form-row">
+      <label>
+      
+      <label>
+        Rating
+        <div class="star-input" id="starInput">
+          <button type="button" data-v="1">★</button>
+          <button type="button" data-v="2">★</button>
+          <button type="button" data-v="3">★</button>
+          <button type="button" data-v="4">★</button>
+          <button type="button" data-v="5">★</button>
+        </div>
+        <input type="hidden" id="reviewRating" value="0">
+      </label>
+    </div>
+
+    <label class="full">
+      Review
+      <textarea id="reviewText" rows="4" placeholder="Write your review..." required></textarea>
+    </label>
+
+    <div class="form-actions">
+      <button class="review-submit" type="submit">Post Review</button>
+      <button class="review-cancel" type="button" id="cancelReview">Cancel</button>
+    </div>
+  </form>
+
+  <div class="review-list" id="reviewList"></div>
+
+ </div>
+</section>
+
+<!-- CART DRAWER -->
+<div id="cartOverlay" class="cart-overlay" onclick="toggleCart(false)"></div>
+
+<aside id="cartDrawer" class="cart-drawer" aria-label="Shopping bag">
+  <div class="cart-head">
+    <h3>Shopping Bag</h3>
+    <button class="cart-close" onclick="toggleCart(false)">✕</button>
+  </div>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div class="cart-foot">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <strong>$<span id="cartTotal">0</span></strong>
+    </div>
+    <button class="cart-checkout" onclick="goCheckout()">Checkout</button>
+  </div>
+</aside>
+
+
+     </section>
+  </main>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, addDoc, query, where, orderBy, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB84ryBf-iAAvghOR7iAfGL7raAfuWOp8Q",
+    authDomain: "perfume-website-4b0bd.firebaseapp.com",
+    projectId: "perfume-website-4b0bd",
+    storageBucket: "perfume-website-4b0bd.firebasestorage.app",
+    messagingSenderId: "205575077567",
+    appId: "1:205575077567:web:62a6c3ced012ed9e8100a",
+    measurementId: "G-BNTZX5ZB5Q"
+  };
+
+
+console.log("USING apiKey:", firebaseConfig.apiKey);
+console.log("USING authDomain:", firebaseConfig.authDomain);
+console.log("USING projectId:", firebaseConfig.projectId);
+
+  const app = initializeApp(firebaseConfig);
+  console.log("USING API KEY:", firebaseConfig.apiKey);
+
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  const productId = "armaf-club-de-nuit";
+
+  const toggleBtn = document.getElementById("toggleReview");
+  const reviewForm = document.getElementById("reviewForm");
+  const cancelBtn = document.getElementById("cancelReview");
+  const ratingInput = document.getElementById("reviewRating");
+  const list = document.getElementById("reviewList");
+  const form = document.getElementById("reviewForm");
+
+console.log("🔥 firebaseConfig.apiKey =", firebaseConfig.apiKey);
+console.log("🔥 authDomain =", firebaseConfig.authDomain);
+console.log("🔥 projectId =", firebaseConfig.projectId);
+
+  // ⭐ star selector (runs once)
+  const starButtons = document.querySelectorAll("#starInput button");
+  function setStars(n){
+    ratingInput.value = String(n);
+    starButtons.forEach(btn=>{
+      const v = Number(btn.dataset.v);
+      btn.classList.toggle("active", v <= n);
+      btn.style.opacity = v <= n ? "1" : ".25";
+    });
+  }
+  starButtons.forEach(btn => btn.addEventListener("click", () => setStars(Number(btn.dataset.v))));
+  setStars(0);
+
+  async function requireLogin(){
+    if(auth.currentUser) return auth.currentUser;
+    const res = await signInWithPopup(auth, provider);
+    return res.user;
+  }
+toggleBtn?.addEventListener("click", async ()=>{
+  try{
+    const user = await requireLogin();
+fillNameFromGoogle(user);
+
+    fillNameFromGoogle(user);          // ✅ auto name
+    reviewForm.classList.remove("is-hidden");
+  }catch(e){
+    alert(e.message);
+    console.log(e);
+  }
+});function fillNameFromGoogle(user){
+  const nameInput = document.getElementById("reviewName");
+  if(!nameInput) return;
+
+  nameInput.value = user.displayName || user.email || "";
+  nameInput.readOnly = true;
+}
+
+
+const nameInput = document.getElementById("reviewName");
+if (nameInput) {
+  nameInput.value = user.displayName || "";
+  nameInput.readOnly = true;
+}
+
+
+  cancelBtn?.addEventListener("click", ()=> reviewForm.classList.add("is-hidden"));
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+  }
+  function starsText(n){ return "★★★★★".slice(0,n) + "☆☆☆☆☆".slice(0,5-n); }
+
+  async function renderReviews(){
+    list.innerHTML = "";
+    const q = query(collection(db, "reviews"), where("productId","==",productId), orderBy("createdAt","desc"));
+    const snap = await getDocs(q);
+    snap.forEach(d=>{
+      const r = d.data();
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `
+        <div class="review-top">
+          <div>
+            <div class="review-name">${escapeHtml(r.displayName || "Customer")}</div>
+            <div class="review-date">${r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString() : ""}</div>
+          </div>
+          <div class="review-stars">${starsText(r.rating || 0)}</div>
+        </div>
+        <div class="review-text">${escapeHtml(r.text || "")}</div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  form?.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    try{
+      const user = await requireLogin();
+      const text = document.getElementById("reviewText").value.trim();
+      const rating = Number(ratingInput.value);
+      const name = document.getElementById("reviewName").value.trim();
+
+      if(!text || rating < 1) return alert("Pick a rating + write a review.");
+
+      await addDoc(collection(db,"reviews"), {
+        productId,
+        uid: user.uid,
+        displayName: name || user.displayName || "Customer",
+        rating,
+        text,
+        createdAt: serverTimestamp()
+      });
+
+      form.reset();
+      setStars(0);
+      reviewForm.classList.add("is-hidden");
+      renderReviews();
+    }catch(err){
+      alert(err.message);
+      console.log(err);
+    }
+const nameInput = document.getElementById("reviewName");
+if (nameInput) {
+  nameInput.value = user.displayName || "";
+  nameInput.readOnly = true;
+}
+
+  });
+
+  renderReviews();
+</script>
+ <script>
+  function setImage(src, el){
+    const main = document.getElementById("mainImage");
+    if(!main) return;
+
+    // swap image
+    main.src = src;
+
+    // update active border
+    document.querySelectorAll(".thumb").forEach(t => t.classList.remove("active"));
+    if(el) el.classList.add("active");
+  }
+</script>
+
+
+
+<script>
+  // ===== CART (localStorage) =====
+  const CART_KEY = "richsmell_cart";
+
+  function getCart(){
+    try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); }
+    catch(e){ return []; }
+  }
+  function saveCart(cart){
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  }
+
+  function toggleCart(force){
+    const drawer = document.getElementById("cartDrawer");
+    const overlay = document.getElementById("cartOverlay");
+    const isOpen = drawer.classList.contains("open");
+    const next = (typeof force === "boolean") ? force : !isOpen;
+    drawer.classList.toggle("open", next);
+    overlay.classList.toggle("open", next);
+  }
+
+  function addToCart(item){
+    const cart = getCart();
+
+    // merge same product by id
+    const found = cart.find(x => x.id === item.id);
+    if(found){
+      found.qty += item.qty || 1;
+    } else {
+      cart.push({ ...item, qty: item.qty || 1 });
+    }
+
+    saveCart(cart);
+    updateCartUI();
+    toggleCart(true);
+  }
+
+  function changeQty(id, delta){
+    const cart = getCart();
+    const it = cart.find(x => x.id === id);
+    if(!it) return;
+    it.qty += delta;
+    if(it.qty <= 0){
+      const idx = cart.findIndex(x => x.id === id);
+      cart.splice(idx, 1);
+    }
+    saveCart(cart);
+    updateCartUI();
+  }
+
+  function removeItem(id){
+    const cart = getCart().filter(x => x.id !== id);
+    saveCart(cart);
+    updateCartUI();
+  }
+function buyNow(item){
+  const cart = getCart();
+
+  const found = cart.find(x => x.id === item.id);
+  if(found){
+    found.qty += item.qty || 1;
+  } else {
+    cart.push({ ...item, qty: item.qty || 1 });
+  }
+
+  saveCart(cart);
+  updateCartUI();
+  window.location.href = "checkout.html";
+}
+	
+
+  function updateCartUI(){
+    const cart = getCart();
+    const itemsEl = document.getElementById("cartItems");
+    const totalEl = document.getElementById("cartTotal");
+    const countEl = document.getElementById("cartCount"); // your navbar counter
+
+    let total = 0;
+    itemsEl.innerHTML = "";
+
+    cart.forEach(item => {
+      total += item.price * item.qty;
+
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML = `
+        <img src="${item.img || "negro.jpg"}" alt="">
+        <div>
+          <strong>${item.name}</strong>
+          <small>$${item.price} • ${item.size || ""}</small>
+
+          <div class="qty-controls">
+            <button onclick="changeQty('${item.id}', -1)">−</button>
+            <span><b>${item.qty}</b></span>
+            <button onclick="changeQty('${item.id}', 1)">+</button>
+            <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+          </div>
+        </div>
+        <div><b>$${(item.price * item.qty).toFixed(2)}</b></div>
+      `;
+      itemsEl.appendChild(div);
+    });
+
+    totalEl.textContent = total.toFixed(2);
+    if(countEl) countEl.textContent = cart.reduce((a,x)=>a+x.qty,0);
+  }
+
+ function goCheckout(){
+  // optional: block empty cart
+  const cart = getCart();
+  if(!cart.length){
+    alert("Your cart is empty.");
+    return;
+  }
+  window.location.href = "checkout.html";
+  }
+
+  // run on load
+  updateCartUI();
+</script>
+
+</body>
+</html>

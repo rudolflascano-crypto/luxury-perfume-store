@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reviews • Rich Smell</title>
+
+  <!-- Fonts (match your site) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600;700;800&family=Bodoni+Moda:opsz,wght@6..96,500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --ink:#0b1220;
+      --navy:#081F33;
+      --gold:#D4AF37;
+      --muted: rgba(255,255,255,.72);
+      --card: rgba(255,255,255,.07);
+      --card2: rgba(255,255,255,.10);
+      --line: rgba(212,175,55,.22);
+      --shadow: 0 22px 60px rgba(0,0,0,.35);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:#fff;
+      background:
+        radial-gradient(1100px 680px at 18% 16%, rgba(212,175,55,.10), rgba(212,175,55,0) 55%),
+        radial-gradient(900px 520px at 80% 0%, rgba(255,255,255,.06), rgba(255,255,255,0) 60%),
+        linear-gradient(180deg, #040a12 0%, #071625 45%, #050e14 100%);
+      overflow-x:hidden;
+    }
+
+    /* soft grain */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.06;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .container{ max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* ===== Top bar ===== */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      border-bottom:1px solid rgba(212,175,55,.18);
+      background:
+        radial-gradient(900px 220px at 50% 0%, rgba(255,255,255,.06), rgba(255,255,255,0) 60%),
+        linear-gradient(180deg, rgba(11,18,32,.92) 0%, rgba(5,14,20,.96) 100%);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:16px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:240px;
+    }
+    .logo{
+      width:38px;height:38px;
+      border-radius:50%;
+      border:1px solid rgba(212,175,55,.65);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--gold);
+      font-weight:800;
+      background: rgba(255,255,255,.06);
+    }
+    .brandtxt .name{
+      font-family:"Bodoni Moda", serif;
+      letter-spacing:.32em;
+      text-transform:uppercase;
+      font-weight:500;
+      font-size:1rem;
+      line-height:1.1;
+    }
+    .brandtxt .sub{
+      font-size:.65rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color: rgba(255,255,255,.72);
+      margin-top:2px;
+    }
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .back{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(212,175,55,.24);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.92);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-weight:800;
+      font-size:.78rem;
+      transition:.18s ease;
+    }
+    .back:hover{
+      transform: translateY(-1px);
+      border-color: rgba(212,175,55,.45);
+      box-shadow: 0 14px 30px rgba(0,0,0,.25);
+    }
+
+    /* ===== Hero header ===== */
+    .hero{
+      padding: 44px 0 10px;
+    }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(212,175,55,.22);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.85);
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:.72rem;
+    }
+    .kicker .dot{
+      width:8px;height:8px;border-radius:50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(212,175,55,.12);
+    }
+    h1{
+      margin: 14px 0 8px;
+      font-family:"Playfair Display", serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      letter-spacing:.02em;
+      font-weight:700;
+    }
+    .subline{
+      color: rgba(255,255,255,.74);
+      max-width: 680px;
+      line-height:1.6;
+      margin: 0 0 18px;
+    }
+
+    /* ===== Toolbar (cozy controls) ===== */
+    .toolbar{
+      margin-top: 18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(212,175,55,.18);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 55px rgba(0,0,0,.25);
+    }
+    .hint{
+      font-size:.92rem;
+      color: rgba(255,255,255,.78);
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+      color: rgba(255,255,255,.82);
+      font-size:.8rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+    .pill b{ color: rgba(255,255,255,.95); }
+
+    /* ===== Reviews list ===== */
+    .list{
+      margin: 16px 0 60px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card{
+      position:relative;
+      border-radius: 20px;
+      padding: 18px 18px;
+      border: 1px solid rgba(212,175,55,.18);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    /* subtle gold edge highlight */
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      border-radius: 20px;
+      padding:1px;
+      background: linear-gradient(120deg, rgba(212,175,55,.40), rgba(255,255,255,0) 35%, rgba(212,175,55,.12));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events:none;
+      opacity:.55;
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:10px;
+    }
+
+    .leftmeta{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      min-width: 0;
+    }
+
+    .avatar{
+      width:42px;height:42px;
+      border-radius:14px;
+      border:1px solid rgba(212,175,55,.25);
+      background: radial-gradient(120% 120% at 30% 20%, rgba(212,175,55,.25), rgba(8,31,51,.08) 55%, rgba(0,0,0,.10));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      letter-spacing:.06em;
+      color: rgba(255,255,255,.92);
+      flex:0 0 42px;
+    }
+
+    .name{
+      font-weight:900;
+      letter-spacing:.01em;
+      line-height:1.2;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width: 520px;
+    }
+
+    .product{
+      margin-top:4px;
+      font-size:.9rem;
+      color: rgba(255,255,255,.68);
+    }
+
+    .stars{
+      letter-spacing:.18em;
+      white-space:nowrap;
+      font-size: .95rem;
+      color: var(--gold);
+      text-shadow: 0 12px 30px rgba(212,175,55,.22);
+    }
+
+    .text{
+      color: rgba(255,255,255,.90);
+      line-height:1.7;
+      font-size: .98rem;
+    }
+
+    .date{
+      opacity:.72;
+      font-size:.9rem;
+      margin-top:12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .date:before{
+      content:"";
+      height:1px;
+      flex:1;
+      background: rgba(255,255,255,.10);
+    }
+    .date span{
+      white-space:nowrap;
+    }
+
+    .empty{
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px dashed rgba(212,175,55,.25);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.78);
+    }
+
+    .foot{
+      padding: 20px 0 46px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: rgba(255,255,255,.65);
+      text-align:center;
+      font-size:.9rem;
+    }
+
+    @media (max-width: 720px){
+      .brand{ min-width:unset; }
+      .name{ max-width: 240px; }
+      .toolbar{ justify-content:flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <div class="brand" aria-label="Rich Smell">
+          <div class="logo">RS</div>
+          <div class="brandtxt">
+            <div class="name">RICH SMELL</div>
+            <div class="sub">PERFUMES • COLOGNES</div>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <a class="back" href="8y1index.html">← Back</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="container">
+    <div class="hero">
+      <div class="kicker"><span class="dot"></span> Verified customer feedback</div>
+      <h1>All Reviews</h1>
+      <p class="subline">
+        Cozy, honest feedback from the Rich Smell community — sorted by newest.
+        Use this page to explore reviews across the entire collection.
+      </p>
+
+      <div class="toolbar" role="status" aria-live="polite">
+        <div class="hint" id="contextLine">Loading reviews…</div>
+        <div class="pill" id="countPill">Total: <b>0</b></div>
+      </div>
+
+      <div class="list" id="allReviews"></div>
+    </div>
+
+    <div class="foot">
+      © <span id="year"></span> Rich Smell. Luxury scents.
+    </div>
+  </div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, query, where, orderBy, getDocs
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB84ryBf-iAAvghOR7iAfGL7raAfuWOp8Q",
+    authDomain: "perfume-website-4b0bd.firebaseapp.com",
+    projectId: "perfume-website-4b0bd",
+    storageBucket: "perfume-website-4b0bd.firebasestorage.app",
+    messagingSenderId: "205575077567",
+    appId: "1:205575077567:web:62a6c3ced012ed9e8100a",
+    measurementId: "G-BNTZX5ZB5Q"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const wrap = document.getElementById("allReviews");
+  const contextLine = document.getElementById("contextLine");
+  const countPill = document.getElementById("countPill");
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  function escapeHtml(str) {
+    return String(str ?? "").replace(/[&<>"']/g, s => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[s]));
+  }
+  function starsText(n) {
+    n = Math.max(0, Math.min(5, Number(n || 0)));
+    return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+  }
+  function initials(name){
+    const n = String(name || "Customer").trim();
+    const parts = n.split(/\s+/).filter(Boolean).slice(0,2);
+    const ini = parts.map(p => p[0]?.toUpperCase() || "").join("");
+    return ini || "RS";
+  }
+
+  async function loadAll(){
+    wrap.innerHTML = "";
+    contextLine.textContent = "Loading reviews…";
+    countPill.innerHTML = `Total: <b>0</b>`;
+
+    const params = new URLSearchParams(location.search);
+    const productId = params.get("product"); // optional: reviews.html?product=lhaya-raaha
+
+    // cozy context text
+    if(productId){
+      contextLine.textContent = `Showing reviews for: ${productId}`;
+    } else {
+      contextLine.textContent = `Showing reviews across the whole website`;
+    }
+
+    const base = collection(db, "reviews");
+
+    const q = productId
+      ? query(base, where("productId","==",productId), orderBy("createdAt","desc"))
+      : query(base, orderBy("createdAt","desc"));
+
+    const snap = await getDocs(q);
+
+    countPill.innerHTML = `Total: <b>${snap.size}</b>`;
+
+    if (snap.empty) {
+      wrap.innerHTML = `<div class="empty">No reviews yet. Be the first to leave one ✨</div>`;
+      return;
+    }
+
+    snap.forEach(d => {
+      const r = d.data();
+      const name = escapeHtml(r.displayName || "Customer");
+      const text = escapeHtml(r.text || "");
+      const date = r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString() : "";
+      const rating = Number(r.rating || 0);
+      const pid = escapeHtml(r.productId || "");
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="top">
+          <div class="leftmeta">
+            <div class="avatar" aria-hidden="true">${initials(r.displayName || "Customer")}</div>
+            <div style="min-width:0;">
+              <div class="name" title="${name}">${name}</div>
+              ${productId ? "" : `<div class="product">Product: ${pid}</div>`}
+            </div>
+          </div>
+          <div class="stars" aria-label="${rating} out of 5 stars">${starsText(rating)}</div>
+        </div>
+
+        <div class="text">${text}</div>
+        <div class="date"><span>${date}</span></div>
+      `;
+      wrap.appendChild(card);
+    });
+  }
+
+  loadAll();
+</script>
+</body>
+</html>

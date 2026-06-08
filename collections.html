@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Collections | Rich Smell</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+
+  <style>
+  :root{
+  --blue:#081F33;
+  --gold:#D4AF37;
+  --sale:#e11d1d;
+
+    }
+
+/* reset */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui;background:#fff;color:#0f172a}
+
+/* ===== TOP BAR (sticky) ===== */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 10000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 12px;
+  background: linear-gradient(90deg, #e11d1d, #8b1030);
+  color:#fff;
+  text-align:center;
+  font-size:.85rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  margin:0;
+}
+
+/* ===== NAV STRIP (sticky under topbar) ===== */
+.nav-strip{
+  position: sticky;
+  top: 44px;              /* adjust only if topbar height changes */
+  z-index: 9999;
+  background: linear-gradient(180deg, #081F33, #041220);
+  border-bottom: 1px solid rgba(212,175,55,.20);
+  box-shadow: 0 10px 30px rgba(2,6,23,.15);
+}
+
+.nav{
+  max-width:1200px;
+  margin:0 auto;
+  padding:16px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:#fff;
+  min-width:260px;
+}
+
+.brand-logo{
+  width:36px;height:36px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--gold);
+  font-weight:700;
+  background: rgba(255,255,255,.06);
+}
+
+.brand-name{
+  font-family:"Bodoni Moda", serif;   /* ✅ Bodoni */
+  text-transform:uppercase;
+  letter-spacing:.35em;
+  font-weight:500;
+  font-size:1rem;
+  color:#fff;
+}
+
+.brand-sub{
+  font-size:.65rem;
+  color: rgba(255,255,255,.75);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.menu{
+  display:flex;
+  gap:26px;
+  font-size:.85rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.menu a{
+  color: rgba(255,255,255,.92);
+  text-decoration:none;
+  padding:8px 10px;
+  border-radius:10px;
+  transition:.2s ease;
+  border:1px solid transparent;
+}
+
+.menu a:hover{
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(212,175,55,.45);
+}
+
+.cart-btn{
+  background:#fff;
+  color:#0b1220;
+  border:1px solid rgba(212,175,55,.25);
+  padding:10px 16px;
+  border-radius:999px;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.18s ease;
+  white-space:nowrap;
+}
+.cart-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 12px 25px rgba(0,0,0,.18);
+  border-color: rgba(212,175,55,.50);
+}
+
+
+
+/* Luxury dividers */
+.divider{
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,.25), transparent);
+}
+
+/* cards should have warm luxury borders */
+.product{
+  border:1px solid rgba(212,175,55,.18);
+  background: rgba(255,255,255,.72);
+}
+
+/* button feels more premium with subtle gold edge */
+.btn{
+  background: linear-gradient(180deg, #0b0b0b, #000);
+  border:1px solid rgba(212,175,55,.22);
+}
+.btn:hover{
+  border-color: rgba(212,175,55,.45);
+
+    }
+
+
+        .cart-btn{
+      background:#fff;
+      border:0;
+      padding:10px 18px;
+      border-radius:999px;
+      font-weight:600;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+
+    /* ===== PAGE HEADER ===== */
+    .page-hero{
+      max-width:1200px;
+      margin:0 auto;
+      padding:70px 16px 30px;
+      text-align:center;
+    }
+
+    .page-hero h1{
+      font-family:"Playfair Display",serif;
+      letter-spacing:.25em;
+      font-size:2rem;
+      margin:0 0 10px;
+    }
+
+    .page-hero p{
+      color:var(--muted);
+      margin:0;
+    }
+
+    /* ===== SECTIONS ===== */
+    section{
+      max-width:1200px;
+      margin:0 auto;
+      padding:70px 16px;
+    }
+
+    section h2{
+      font-family:"Playfair Display",serif;
+      font-size:1.8rem;
+      margin:0 0 8px;
+    }
+
+    section p{
+      color:var(--muted);
+      max-width:650px;
+      margin:0 0 40px;
+    }
+
+    /* ===== PRODUCT GRID (matches your screenshot style) ===== */
+    .products-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:40px;
+      align-items:start;
+    }
+
+/* PREMIUM IMAGE FRAME */
+.product-img{
+  height: 340px;
+  padding: 22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:18px;
+  overflow:hidden;
+  background: radial-gradient(circle at 50% 30%,
+    rgba(212,175,55,.18),
+    rgba(15,23,42,.04) 55%,
+    rgba(15,23,42,.02)
+  );
+  border:1px solid rgba(212,175,55,.25);
+  box-shadow:0 22px 60px rgba(15,23,42,.10);
+  position:relative;
+}
+
+.product-img img{
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  display:block;
+  transition:transform .35s ease, filter .35s ease;
+}
+
+.product:hover .product-img img{
+  transform: scale(1.08);
+  filter: contrast(1.08) saturate(1.08);
+}
+
+
+    .product-brand{
+      font-size:.7rem;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+
+    .product-name{
+      font-family:"Playfair Display",serif;
+      font-size:1.35rem;
+      margin:0 0 4px;
+ min-height: 54px;      
+}
+
+    .product-type{
+      font-size:.9rem;
+      color:var(--muted);
+      margin:0 0 8px;
+    }
+
+    .product-price{
+      font-weight:700;
+      margin:0 0 14px;
+    }
+
+    .btn{
+      display:inline-block;
+      width:100%;
+      max-width:260px;
+      padding:14px 18px;
+      border-radius:10px;
+      background:#0b0b0b;
+      color:#fff;
+      text-decoration:none;
+      font-size:.85rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+
+
+
+/* price area = fixed layout */
+.price-area{
+  min-height: 56px;  /* reserves space for discount blocks */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* REGULAR price should match discount size */
+.price-regular{
+  font-size: 1.36rem;     /* match your .price-sale */
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* keep spacer same height as "Save $2.01" */
+.price-spacer{
+  height: 18px;
+}
+
+    /* ===== DIVIDER ===== */
+    .divider{
+      height:1px;
+      background:var(--line);
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    footer{
+      text-align:center;
+      padding:40px 16px;
+      font-size:.85rem;
+      color:var(--muted);
+    }
+/* ===== Continue Shopping ===== */
+.links{
+  margin-top:30px;
+}
+
+.lux-back{
+  font-family:"Playfair Display", serif;
+  font-size:.9rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#0f172a;
+  text-decoration:none;
+  position:relative;
+  padding-bottom:4px;
+}
+
+/* Elegant underline */
+.lux-back::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:1px;
+  background:rgba(15,23,42,.35);
+  transition:.25s ease;
+}
+
+/* Hover effect */
+.lux-back:hover::after{
+  background:rgba(212,175,55,.9);
+}
+.links{
+  margin-top:30px;
+  text-align:center;
+}
+
+
+/* ===== CART DRAWER ===== */
+.cart-overlay{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.35);
+  opacity:0; pointer-events:none;
+  transition:.25s;
+  z-index:999;
+}
+.cart-drawer{
+  position:fixed; top:0; right:-420px;
+  width:390px; max-width:92vw;
+  height:100vh;
+  background:#fff;
+  border-left:1px solid rgba(15,23,42,.12);
+  box-shadow:-20px 0 60px rgba(0,0,0,.12);
+  transition:.28s;
+  z-index:1000;
+  display:flex;
+  flex-direction:column;
+}
+.cart-drawer.open{ right:0; }
+.cart-overlay.open{ opacity:1; pointer-events:auto; }
+
+.cart-head{
+  padding:18px 18px;
+  border-bottom:1px solid rgba(15,23,42,.10);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.cart-head h3{
+  margin:0;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-size:.95rem;
+}
+.cart-close{
+  border:none; background:transparent;
+  font-size:1.2rem; cursor:pointer;
+}
+
+.cart-items{ padding:16px 18px; overflow:auto; flex:1; }
+
+.cart-item{
+  display:grid;
+  grid-template-columns:70px 1fr auto;
+  gap:12px;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid rgba(15,23,42,.08);
+}
+.cart-item img{
+  width:70px; height:70px;
+  border:1px solid rgba(15,23,42,.10);
+  border-radius:12px;
+  object-fit:cover;
+}
+.cart-item strong{ display:block; margin-bottom:4px; }
+.cart-item small{ color:rgba(15,23,42,.65); }
+
+.qty-controls{
+  display:flex; align-items:center; gap:10px;
+  margin-top:8px;
+}
+.qty-controls button{
+  width:28px; height:28px;
+  border-radius:999px;
+  border:1px solid rgba(15,23,42,.18);
+  background:#fff;
+  cursor:pointer;
+}
+.remove-btn{
+  border:none; background:transparent;
+  color:rgba(15,23,42,.55);
+  cursor:pointer;
+  text-decoration:underline;
+  font-size:.85rem;
+}
+
+.cart-foot{
+  padding:16px 18px;
+  border-top:1px solid rgba(15,23,42,.10);
+  background:rgba(15,23,42,.02);
+}
+.cart-total-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+.cart-checkout{
+  width:100%;
+  padding:14px 16px;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:900;
+  letter-spacing:.10em;
+  text-transform:uppercase;
+  background:#0f172a;
+  color:#fff;
+}
+/* ===== LIFE STYLE ===== */
+.label{
+  display:inline-block;
+  font-size:.75rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--blue);
+  border:1px solid rgba(25,25,112,.18);
+  background: rgba(25,25,112,.06);
+  padding:6px 10px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+
+/* Mood cards */
+.mood .img{
+  height:160px;
+  border-radius:14px;
+  border:1px solid rgba(212,175,55,.22);
+  background: linear-gradient(120deg, rgba(25,25,112,0.10), rgba(212,175,55,0.12));
+  margin-bottom:14px;
+}
+.mood .body p{color:var(--muted); font-size:.92rem}
+
+
+/* ===== DISCOUNT and PRICE ===== */
+.price-row{
+  display:flex;
+  justify-content:center;
+  align-items:baseline;
+  gap:12px;
+  margin-top:10px;
+}
+
+.price-now{
+  font-weight:700;
+  font-size:1.50rem;
+}
+
+.price-was{
+  color:rgba(15,23,42,.55);
+  text-decoration:line-through;
+  font-size:.95rem;
+}
+
+.price-save{
+  margin-top:6px;
+  text-align:center;
+  color:rgba(15,23,42,.65);
+  font-size:.85rem;
+}
+
+/* Small luxury promo badge */
+.promo-badge{
+  display:inline-block;
+  margin:10px auto 0;
+  padding:8px 14px;
+  border:1px solid rgba(15,23,42,.20);
+  border-radius:999px;
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#0f172a;
+}
+
+
+/* ===== DISCOUNT PRICING ===== */
+.price-row{
+  display:flex;
+  justify-content:center;
+  align-items:baseline;
+  gap:12px;
+  margin-bottom:6px;
+}
+
+.price-sale{
+  color:#e11d48; /* luxury red */
+font-size:1.30rem;
+  font-weight:600;   
+  letter-spacing:.01em;
+}
+
+.price-old{
+  color:#9ca3af;
+  text-decoration:line-through;
+  font-size:.85rem;
+  opacity:.75;
+
+}
+
+.price-save{
+  color:#e11d48;
+  font-size:.85rem;
+  font-weight:500;
+  margin-bottom:10px;
+}
+
+.badge-sale{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  border:1px solid rgba(225,29,72,.35);
+  color:#e11d48;
+  font-size:.7rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+
+
+
+/* Invisible line to match discount height */
+.price-spacer{
+  height:1.2rem; /* matches "Save $X" height */
+}
+
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:visited {
+  color: inherit;
+}
+
+/* ===== PREMIUM PAGE FEEL ===== */
+body{
+  background:
+    radial-gradient(1200px 800px at 50% -200px, rgba(212,175,55,.10), transparent 60%),
+    #fff;
+}
+
+.page-hero{
+  padding:82px 16px 34px;
+}
+
+.page-hero h1{
+  font-size:2.2rem;
+  letter-spacing:.32em;
+}
+
+.page-hero p{
+  letter-spacing:.04em;
+}
+
+/* make sections breathe like luxury brands */
+section{
+  padding:84px 16px;
+}
+
+/* premium section divider */
+.divider{
+  background:linear-gradient(90deg, transparent, rgba(15,23,42,.12), transparent);
+}
+
+/* ===== PRODUCT CARD POLISH ===== */
+.product{
+  padding:22px 18px 26px;
+  border-radius:18px;
+  border:1px solid rgba(15,23,42,.08);
+  background:rgba(255,255,255,.75);
+  backdrop-filter: blur(6px);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.product:hover{
+  transform:translateY(-6px);
+  box-shadow:0 24px 60px rgba(15,23,42,.10);
+  border-color:rgba(212,175,55,.28);
+}
+
+
+.btn{
+  border-radius:999px;
+  max-width:270px;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 30px rgba(0,0,0,.18);
+}
+
+/* stars look more luxury */
+.stars{
+  letter-spacing:.22em;
+  margin:10px 0 16px;
+  color:rgba(15,23,42,.78);
+  font-size:.85rem;
+}
+
+.section-tag{
+  display:inline-block;
+  font-size:.72rem;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:rgba(15,23,42,.65);
+  border:1px solid rgba(212,175,55,.30);
+  padding:6px 12px;
+  border-radius:999px;
+  margin:12px 0 16px;
+}
+
+
+section, .page-hero{
+  animation: fadeUp .6s ease both;
+}
+
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(14px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+/* ===== LIFESTYLE COLLECTIONS (YOU ALREADY HAVE THIS HTML) ===== */
+#collections .section-head{
+  text-align:center;
+  max-width:780px;
+  margin:0 auto 46px;
+}
+
+#collections .section-head h2{
+  font-family:"Playfair Display", serif;
+  font-size:1.9rem;
+  margin:0 0 10px;
+}
+
+#collections .section-head p{
+  margin:0 auto;
+  color:var(--muted);
+}
+
+#collections .grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+  gap:26px;
+}
+
+#collections .card{
+  border-radius:20px;
+  padding:22px 20px;
+  border:1px solid rgba(15,23,42,.10);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.75));
+  box-shadow:0 18px 45px rgba(15,23,42,.08);
+  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+#collections .card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:radial-gradient(600px 240px at 20% 0%, rgba(212,175,55,.22), transparent 60%);
+  opacity:.9;
+  pointer-events:none;
+}
+
+#collections .card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(212,175,55,.30);
+  box-shadow:0 26px 70px rgba(15,23,42,.12);
+}
+
+#collections .card h3{
+  margin:6px 0 10px;
+  font-family:"Playfair Display", serif;
+  letter-spacing:.02em;
+}
+
+/* label already exists, make it premium */
+.label{
+  border:1px solid rgba(212,175,55,.35);
+  background:rgba(212,175,55,.08);
+  color:rgba(15,23,42,.85);
+}
+.nav-strip .menu a{
+  color: rgba(255,255,255,.92) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.nav-strip .menu{
+  display:flex !important;
+  gap:26px;
+}
+
+/* --- Make cart overlay + drawer sit above sticky header --- */
+
+/* Your sticky header */
+.topbar { z-index: 1000 !important; }
+.nav-strip { z-index: 999 !important; }
+
+/* Cart overlay + drawer MUST be higher */
+.cart-overlay{
+  z-index: 99998 !important;
+}
+
+.cart-drawer{
+  z-index: 99999 !important;
+}
+
+
+/* Make product card fully clickable */
+.product-link{
+  display:block;
+  color:inherit;
+  text-decoration:none;
+}
+
+/* Keep the button visible even though it's a div now */
+.product .btn{
+  display:inline-block;
+  width:100%;
+  max-width:270px;
+  margin: 0 auto;
+}
+
+/* Extra spacing so button never feels cut off */
+.product{
+  padding-bottom: 30px;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP SHIPPING BAR -->
+<div class="topbar">
+  FREE SHIPPING ON ALL US ORDERS ABOVE $90 →
+</div>
+
+<!-- BLUE NAVBAR -->
+<div class="nav-strip">
+  <nav class="nav">
+
+    <a class="brand" href="8y1index.html">
+      <div class="brand-logo">RS</div>
+      <div class="brand-text">
+        <div class="brand-name">RICH SMELL</div>
+        <div class="brand-sub">PERFUMES • COLOGNES</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a href="8y1index.html#shop">Shop</a>
+      <a href="8y1index.html#collections">Collections</a>
+      <a href="8y1index.html#discover">Discover</a>
+      <a href="8y1index.html#ingredients">Ingredients</a>
+      <a href="8y1index.html#contact">Contact</a>
+    </div>
+
+    <button class="cart-btn" type="button" onclick="toggleCart()">
+      CART (<span id="cartCount">0</span>)
+    </button>
+
+  </nav>
+</div>
+
+
+
+
+
+
+   
+
+  <!-- PAGE HEADER -->
+  <div class="page-hero">
+    <h1>COLLECTIONS</h1>
+    <p>Explore fragrances by essence and lifestyle.</p>
+  </div>
+
+  <!-- MEN -->
+  <section id="men">
+    <h2>Men</h2>
+    <p>Woods, spice, leather, smoky accords — sharp and confident.</p>
+
+    <div class="products-grid">
+
+      <!-- PRODUCT 1 -->
+<article class="product">
+  <a class="product-link" href="armaf-club-de-nuit.html">
+
+    <div class="product-img">
+      <img src="negro.jpg" alt="Armaf Club de Nuit Intense Man perfume">
+    </div>
+
+    <div class="product-brand">RICH SMELL</div>
+    <h3 class="product-name">Armaf Club De Nuit</h3>
+    <div class="product-type">Eau de Parfum Spray</div>
+
+    <!-- REGULAR PRICE (no discount) -->
+   <div class="price-area">
+  <div class="price-regular">$45.00</div>
+  <div class="price-spacer"></div>
+</div>
+
+
+    <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+
+    <div class="btn">VIEW DETAILS</div>
+
+  </a>
+</article>
+
+
+
+      <!-- PRODUCT 5 -->
+  <article class="product">
+  <a class="product-link" href="armaf-club-de-nuit.html">
+
+    <div class="product-img">
+      <img src="L'Haya-Iskander Ash-Extrait De Parfum.jpg" 
+     alt="Armaf Club de Nuit Intense Man perfume"> 
+
+    </div>
+
+    <div class="product-brand">RICH SMELL</div>
+    <h3 class="product-name">Armaf Club De Nuit</h3>
+    <div class="product-type">Eau de Parfum Spray</div>
+
+    <div class="price-area">
+  <div class="price-row">
+    <span class="price-sale">$47.99</span>
+    <span class="price-old">$50.00</span>
+  </div>
+  <div class="price-save">Save $2.01</div>
+</div>
+
+    <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+
+    <div class="btn">VIEW DETAILS</div>
+
+
+  </a>
+</article>
+
+
+
+ 
+  </section>
+
+
+  <div class="divider"></div>
+
+  <!-- WOMEN -->
+  <section id="women">
+    <h2>Women</h2>
+    <p>Florals, soft fruits, amber warmth — elegant and radiant.</p>
+
+     <!-- PRODUCT 5 -->
+  <article class="product">
+  <a class="product-link" href="armaf-club-de-nuit.html">
+
+    <div class="product-img">
+      <img src="comming.jpg" 
+     alt="Armaf Club de Nuit Intense Man perfume"> 
+
+    </div>
+
+    <div class="product-brand">RICH SMELL</div>
+    <h3 class="product-name">Armaf Club De Nuit</h3>
+    <div class="product-type">Eau de Parfum Spray</div>
+
+    <div class="price-area">
+  <div class="price-row">
+    <span class="price-sale">$47.99</span>
+    <span class="price-old">$50.00</span>
+  </div>
+  <div class="price-save">Save $2.01</div>
+</div>
+
+    <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+
+    <div class="btn">VIEW DETAILS</div>
+    </div>
+
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- UNISEX -->
+  <section id="unisex">
+    <h2>Unisex</h2>
+    <p>Balanced blends of citrus, woods & resin — modern and minimal.</p>
+
+    <!-- PRODUCT 5 -->
+  <article class="product">
+  <a class="product-link" href="armaf-club-de-nuit.html">
+
+    <div class="product-img">
+      <img src="comming.jpg" 
+     alt="Armaf Club de Nuit Intense Man perfume"> 
+
+    </div>
+
+    <div class="product-brand">RICH SMELL</div>
+    <h3 class="product-name">Armaf Club De Nuit</h3>
+    <div class="product-type">Eau de Parfum Spray</div>
+
+    <div class="price-area">
+  <div class="price-row">
+    <span class="price-sale">$47.99</span>
+    <span class="price-old">$50.00</span>
+  </div>
+  <div class="price-save">Save $2.01</div>
+</div>
+
+    <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+
+    <div class="btn">VIEW DETAILS</div>
+
+
+  </a>
+</article>
+
+
+
+  </section>
+
+<!-- CART DRAWER -->
+<div id="cartOverlay" class="cart-overlay" onclick="toggleCart(false)"></div>
+
+<aside id="cartDrawer" class="cart-drawer" aria-label="Shopping bag">
+  <div class="cart-head">
+    <h3>Shopping Bag</h3>
+    <button class="cart-close" onclick="toggleCart(false)">✕</button>
+  </div>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div class="cart-foot">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <strong>$<span id="cartTotal">0</span></strong>
+    </div>
+    <button class="cart-checkout" onclick="goCheckout()">Checkout</button>
+  </div>
+</aside>
+
+<!-- LIFESTYLE COLLECTIONS -->
+  <section id="collections">
+    <div class="section-head">
+      <h2>Lifestyle Collections</h2>
+      <p>Different from typical perfume sites: shop by how you live, not just gender.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="label">Gym • Morning</div>
+        <h3>Fresh Performance</h3>
+        <p style="color:var(--muted); font-size:0.92rem;">Light aquatics & citrus designed to stay clean and never overpower.</p>
+      </article>
+
+      <article class="card">
+        <div class="label">Work • Meetings</div>
+        <h3>Quiet Luxury</h3>
+        <p style="color:var(--muted); font-size:0.92rem;">Smooth woods and subtle spices for professional, confident presence.</p>
+      </article>
+
+      <article class="card">
+        <div class="label">Date Night</div>
+        <h3>Warm & Intimate</h3>
+        <p style="color:var(--muted); font-size:0.92rem;">Amber, vanilla, and musk that sit close to the skin.</p>
+      </article>
+
+      <article class="card">
+        <div class="label">Nighttime • Events</div>
+        <h3>After Midnight</h3>
+        <p style="color:var(--muted); font-size:0.92rem;">Oud, leather, and incense for maximum impact and longevity.</p>
+      </article>
+    </div>
+  </section>
+<div class="links">
+  <a href="8y1index.html#shop" class="lux-back">← Continue shopping</a>
+</div>
+
+
+
+
+  <footer>© 2026 Rich Smell. Luxury scents.</footer>
+
+
+
+     </section>
+  </main>
+
+
+
+
+  <script>
+// ===== CART (localStorage) =====
+  const CART_KEY = "richsmell_cart";
+
+  function getCart(){
+    try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); }
+    catch(e){ return []; }
+  }
+  function saveCart(cart){
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  }
+
+  function toggleCart(force){
+    const drawer = document.getElementById("cartDrawer");
+    const overlay = document.getElementById("cartOverlay");
+    const isOpen = drawer.classList.contains("open");
+    const next = (typeof force === "boolean") ? force : !isOpen;
+    drawer.classList.toggle("open", next);
+    overlay.classList.toggle("open", next);
+  }
+
+  function addToCart(item){
+    const cart = getCart();
+
+    // merge same product by id
+    const found = cart.find(x => x.id === item.id);
+    if(found){
+      found.qty += item.qty || 1;
+    } else {
+      cart.push({ ...item, qty: item.qty || 1 });
+    }
+
+    saveCart(cart);
+    updateCartUI();
+    toggleCart(true);
+  }
+
+  function changeQty(id, delta){
+    const cart = getCart();
+    const it = cart.find(x => x.id === id);
+    if(!it) return;
+    it.qty += delta;
+    if(it.qty <= 0){
+      const idx = cart.findIndex(x => x.id === id);
+      cart.splice(idx, 1);
+    }
+    saveCart(cart);
+    updateCartUI();
+  }
+
+  function removeItem(id){
+    const cart = getCart().filter(x => x.id !== id);
+    saveCart(cart);
+    updateCartUI();
+  }
+function buyNow(item){
+  const cart = getCart();
+
+  const found = cart.find(x => x.id === item.id);
+  if(found){
+    found.qty += item.qty || 1;
+  } else {
+    cart.push({ ...item, qty: item.qty || 1 });
+  }
+
+  saveCart(cart);
+  updateCartUI();
+  window.location.href = "checkout.html";
+}
+	
+
+  function updateCartUI(){
+    const cart = getCart();
+    const itemsEl = document.getElementById("cartItems");
+    const totalEl = document.getElementById("cartTotal");
+    const countEl = document.getElementById("cartCount"); // your navbar counter
+
+    let total = 0;
+    itemsEl.innerHTML = "";
+
+    cart.forEach(item => {
+      total += item.price * item.qty;
+
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML = `
+        <img src="${item.img || "negro.jpg"}" alt="">
+        <div>
+          <strong>${item.name}</strong>
+          <small>$${item.price} • ${item.size || ""}</small>
+
+          <div class="qty-controls">
+            <button onclick="changeQty('${item.id}', -1)">−</button>
+            <span><b>${item.qty}</b></span>
+            <button onclick="changeQty('${item.id}', 1)">+</button>
+            <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+          </div>
+        </div>
+        <div><b>$${(item.price * item.qty).toFixed(2)}</b></div>
+      `;
+      itemsEl.appendChild(div);
+    });
+
+    totalEl.textContent = total.toFixed(2);
+    if(countEl) countEl.textContent = cart.reduce((a,x)=>a+x.qty,0);
+  }
+
+ function goCheckout(){
+  // optional: block empty cart
+  const cart = getCart();
+  if(!cart.length){
+    alert("Your cart is empty.");
+    return;
+  }
+  window.location.href = "checkout.html";
+  }
+
+  // run on load
+  updateCartUI();
+  </script>
+
+</body>
+</html>
+

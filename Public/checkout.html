@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — Rich Smell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    body{ margin:0; font-family:Arial, sans-serif; background:#f7f7f7; color:#111; }
+    :root{
+  --gold:#D4AF37;
+  --topbar-h: 44px;
+}
+
+/* sticky stack container */
+.sticky-stack{
+  position: sticky;
+  top: 0;
+  z-index: 99999;
+}
+
+/* promo bar */
+.topbar{
+  height: var(--topbar-h);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 12px;
+  background: linear-gradient(90deg, #e11d1d, #8b1030);
+  color:#fff;
+  text-align:center;
+  font-size:.85rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+/* dark nav bar */
+.nav-strip{
+  background: radial-gradient(900px 220px at 50% 0%,
+            rgba(255,255,255,.06), rgba(255,255,255,0) 60%),
+            linear-gradient(180deg, #0b1a24 0%, #050e14 100%);
+  border-bottom: 1px solid rgba(212,175,55,.22);
+  box-shadow: 0 14px 40px rgba(2,6,23,.35);
+}
+
+.nav{
+  max-width:1200px;
+  margin:0 auto;
+  padding:16px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+}
+
+/* brand */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:#fff;
+  min-width:300px;
+}
+
+.brand-mark{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  border:2px solid #fff;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  flex:0 0 56px;
+}
+
+/* "zoom" the image inside the circle */
+.brand-mark img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transform: scale(2.10);  /* adjust if needed */
+  transform-origin:center;
+}
+
+.brand-script{
+  font-family:"Great Vibes", cursive;
+  font-size:32px;
+  font-weight:400;
+  letter-spacing:0;
+  color: rgba(255,255,255,.92);
+  line-height:1;
+  margin-top:2px;
+  text-shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+
+.brand-sub{
+  font-size:.65rem;
+  color: rgba(255,255,255,.75);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+/* button on the right */
+.back-btn{
+  background:#fff;
+  color:#0b1220;
+  border:1px solid rgba(212,175,55,.25);
+  padding:10px 16px;
+  border-radius:999px;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.18s ease;
+  white-space:nowrap;
+}
+
+.back-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 12px 25px rgba(0,0,0,.18);
+  border-color: rgba(212,175,55,.50);
+}
+
+
+    .wrap{ max-width:1200px; margin:28px auto; padding:0 16px; display:grid; grid-template-columns: 1.2fr .8fr; gap:22px; }
+    .card{ background:#fff; border-radius:16px; padding:18px; box-shadow:0 8px 22px rgba(0,0,0,.06); }
+    h1{ margin:0 0 14px; font-size:1.4rem; letter-spacing:.04em; }
+    h2{ margin:0 0 12px; font-size:1.05rem; letter-spacing:.06em; text-transform:uppercase; opacity:.9; }
+
+    .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    label{ display:block; font-size:.85rem; opacity:.85; margin:10px 0 6px; }
+    input{ width:100%; padding:12px 12px; border:1px solid #ddd; border-radius:12px; outline:none; }
+    input:focus{ border-color: rgba(212,175,55,.65); box-shadow:0 0 0 3px rgba(212,175,55,.15); }
+
+    .items{ display:flex; flex-direction:column; gap:12px; }
+    .item{ display:flex; gap:12px; align-items:center; border:1px solid #eee; padding:12px; border-radius:14px; }
+    .item img{ width:54px; height:54px; object-fit:cover; border-radius:12px; background:#f1f1f1; }
+    .item .meta{ flex:1; }
+    .item strong{ display:block; }
+    .item small{ opacity:.7; }
+    .price{ font-weight:700; }
+
+    .totals{ margin-top:14px; border-top:1px solid #eee; padding-top:12px; }
+    .row{ display:flex; justify-content:space-between; margin:6px 0; }
+    .row.total{ font-size:1.15rem; font-weight:800; }
+
+    .btn{ width:100%; padding:14px 16px; border-radius:999px; border:0; cursor:pointer; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .btn-primary{ background:#071f33; color:#fff; }
+    .btn-primary:hover{ filter:brightness(1.05); }
+
+    .muted{ opacity:.7; font-size:.9rem; margin-top:10px; line-height:1.4; }
+
+    @media (max-width: 900px){
+      .wrap{ grid-template-columns:1fr; }
+    }
+
+/*  boundaries */
+* { box-sizing: border-box; }
+
+.checkout-card input{
+  width:100%;
+  max-width:100%;
+  display:block;
+}
+
+/*  spacing */
+.form-row{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:14px;                 /* space between First/Last, City/State, Zip/Phone */
+  margin-bottom:12px;
+}
+
+/* stack them */
+@media (max-width: 700px){
+  .form-row{ grid-template-columns: 1fr; }
+}
+.place-order{
+  margin-top: 14px;
+  padding: 16px 18px;
+
+  background: linear-gradient(135deg, #071f33, #0d2a45);
+  color: #ffffff;
+
+  border-radius: 999px;
+  border: none;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+  transition: all .25s ease;
+  box-shadow: 0 10px 28px rgba(0,0,0,.22);
+}
+
+.place-order:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.32);
+}
+
+.place-order:active{
+  transform: scale(.97);
+}
+
+
+  </style>
+</head>
+
+<body>
+<div class="sticky-stack">
+
+  <header class="nav-strip">
+    <nav class="nav">
+      <a class="brand" href="8y1index.html" aria-label="Lucerno home">
+        <span class="brand-mark">
+          <img src="images/whitelogo.png" alt="Lucerno Logo">
+        </span>
+        <div>
+          <div class="brand-script">Lucerno</div>
+          <div class="brand-sub">PERFUMES • COLOGNES</div>
+        </div>
+      </a>
+
+      <button class="back-btn" type="button" onclick="window.location.href='8y1index.html#shop'">
+        BACK TO SHOP
+      </button>
+    </nav>
+  </header>
+</div>
+
+
+  <div class="wrap">
+    <!-- LEFT: FORM -->
+    <div class="card">
+      <h1>Checkout</h1>
+
+      <h2>Customer</h2>
+      <div class="form-row">
+  <label>First name
+    <input type="text" id="firstName">
+  </label>
+
+  <label>Last name
+    <input type="text" id="lastName">
+  </label>
+
+      </div>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required />
+
+      <h2 style="margin-top:18px;">Shipping address</h2>
+      <label for="address">Address</label>
+      <input id="address" autocomplete="street-address" required />
+
+      <div class="grid2">
+           <div>
+          <label for="city">City</label>
+          <input id="city" autocomplete="address-level2" required />
+        </div>
+        <div>
+          <label for="state">State</label>
+          <input id="state" autocomplete="address-level1" required />
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label for="zip">ZIP</label>
+          <input id="zip" autocomplete="postal-code" required />
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" autocomplete="tel" required />
+        </div>
+      </div>
+
+      <p class="muted">
+        Payment is the next step (Stripe/Shopify/etc). For now, this demo checkout will “place an order”
+        and clear the cart.
+      </p>
+    </div>
+
+    <!-- RIGHT: ORDER SUMMARY -->
+    <div class="card">
+      <h2>Order summary</h2>
+
+      <div id="items" class="items"></div>
+      <div class="totals">
+        <div class="row"><span>Subtotal</span>
+       <span id="subtotalAmount">$0.00</span>
+      </div>
+
+        <div class="row"><span>Shipping</span>
+       <span id="shippingAmount">$0.00</span>
+</div>
+        <div class="row total"><span>Total</span>  
+  <span id="totalAmount">$0.00</span>
+</div>
+    
+<button id="placeOrderBtn" disabled style="opacity:.6; cursor:not-allowed;">
+  PAYMENTS COMING SOON
+</button>
+<p style="margin-top:10px; font-size:14px; color:#666;">
+  We’re finishing secure payments at this moment. Contact us to place an order.
+</p>
+</button>
+
+<p class="muted" style="text-align:center; font-size:12px;">
+  Secure checkout • SSL encrypted • Powered by Stripe
+</p>
+
+  <p class="muted">
+    By placing your order, you agree to our store policies.
+  </p>
+
+</div>
+  </div>
+
+  <script>
+  // ===== CART (localStorage) =====
+  const CART_KEY = "richsmell_cart";
+
+  function getCart(){
+    try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); }
+    catch(e){ return []; }
+  }
+  function saveCart(cart){
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  }
+
+  // ===== SHIPPING SETTINGS (edit later) =====
+  let SHIPPING_COST = 5.99;     // change later
+  let FREE_SHIP_OVER = 90;      // free shipping if subtotal >= this number
+
+  function money(n){
+    return "$" + Number(n || 0).toFixed(2);
+  }
+
+  function renderSummary(){
+    const cart = getCart();
+    const itemsEl = document.getElementById("items");
+
+    // totals elements (your HTML ids)
+    const subtotalEl  = document.getElementById("subtotalAmount");
+    const shippingEl  = document.getElementById("shippingAmount");
+    const totalEl     = document.getElementById("totalAmount");
+
+    itemsEl.innerHTML = "";
+
+    // If empty cart
+    if(!cart.length){
+      itemsEl.innerHTML = "<p class='muted'>Your cart is empty. Go back to shop.</p>";
+      subtotalEl.textContent = money(0);
+      shippingEl.textContent = "Free";
+      totalEl.textContent = money(0);
+      return;
+    }
+
+    // Build items
+    let subtotal = 0;
+
+    cart.forEach(item => {
+      const qty = Number(item.qty || 1);
+      const price = Number(item.price || 0);
+      const line = price * qty;
+      subtotal += line;
+
+      const div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = `
+        <img src="${item.img || "negro.jpg"}" alt="${item.name || "Product"}">
+        <div class="meta">
+          <strong>${item.name || "Product"}</strong>
+          <small>${item.size || ""} • Qty ${qty}</small>
+        </div>
+        <div class="price">${money(line)}</div>
+      `;
+      itemsEl.appendChild(div);
+    });
+
+    // Shipping + total
+    const shipping = (subtotal >= FREE_SHIP_OVER) ? 0 : SHIPPING_COST;
+    const total = subtotal + shipping;
+
+    subtotalEl.textContent = money(subtotal);
+    shippingEl.textContent = (shipping === 0) ? "Free" : money(shipping);
+    totalEl.textContent = money(total);
+  }
+
+  function requiredFieldsOK(){
+    // THESE MUST MATCH YOUR INPUT ids in HTML
+    const ids = ["firstName","lastName","email","address","city","state","zip","phone"];
+    return ids.every(id => (document.getElementById(id).value || "").trim().length > 0);
+  }
+
+  function placeOrder(){
+    const cart = getCart();
+    if(!cart.length){
+      alert("Your cart is empty.");
+      return;
+    }
+    if(!requiredFieldsOK()){
+      alert("Please fill out all customer + shipping fields.");
+      return;
+    }
+
+    const order = {
+      id: "RS-" + Math.random().toString(36).slice(2,8).toUpperCase(),
+      date: new Date().toISOString(),
+      customer: {
+        first: document.getElementById("firstName").value.trim(),
+        last: document.getElementById("lastName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+      },
+      shipping: {
+        address: document.getElementById("address").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        state: document.getElementById("state").value.trim(),
+        zip: document.getElementById("zip").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+      },
+      items: cart,
+      shipping_cost: SHIPPING_COST,
+      free_ship_over: FREE_SHIP_OVER
+    };
+
+    localStorage.setItem("richsmell_last_order", JSON.stringify(order));
+
+    // clear cart
+    saveCart([]);
+
+    // go to thank you page
+    window.location.href = "thankyou.html";
+  }
+
+  // run on load
+  renderSummary();
+
+
+
+window.startPayment = async function startPayment(){
+  try {
+    const btn = document.querySelector(".place-order");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "PROCESSING...";
+      btn.style.opacity = "0.75";
+    }
+
+    const cart = getCart();
+    if(!cart.length){
+      alert("Your cart is empty.");
+      return;
+    }
+    if(!requiredFieldsOK()){
+      alert("Please fill all fields.");
+      return;
+    }
+
+    const payload = {
+      customer: {
+        first: document.getElementById("firstName").value.trim(),
+        last: document.getElementById("lastName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+      },
+      shipping: {
+        address: document.getElementById("address").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        state: document.getElementById("state").value.trim(),
+        zip: document.getElementById("zip").value.trim(),
+      },
+      items: cart
+    };
+
+    const res = await fetch("http://localhost:4242/create-checkout-session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+    if(!data.url){
+      alert("Payment error: " + (data.error || "No URL returned"));
+      return;
+    }
+
+    window.location.href = data.url;
+
+  } catch (err){
+    console.error(err);
+    alert(
+      "Checkout server is not reachable.\n\n" +
+      "Make sure PowerShell shows:\n" +
+      "Server running on http://localhost:4242\n\n" +
+      "Then refresh checkout.html and try again."
+    );
+  } finally {
+    const btn = document.querySelector(".place-order");
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "PLACE ORDER";
+      btn.style.opacity = "1";
+    }
+  }
+};
+
+
+
+</script>
+
+</body>
+</html>
